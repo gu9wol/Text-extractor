@@ -923,9 +923,10 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#d4505c', un = 0, uc = '',
     });
     const litSeg = Math.round(rpm * SEG);
     /* 은색 → 흰색 → 빨강으로 칸마다 부드럽게 이어지는 그라데이션 */
-    const segCol = (i) => { const t = i / (SEG - 1); return t < 0.5 ? mixC("#8d939c", "#ffffff", t / 0.5) : mixC("#ffffff", "#e65d67", Math.min(1, (t - 0.5) / 0.38)); };
-    const segFill = (zone, lit, i) => (lit ? segCol(i) : zone === 2 ? "#3a2527" : "#22252b");
-    const BARS = ["#b9bfc7", "#dfe3e8", "#ffffff", "#f2939a", "#e65d67"];
+    /* 밝은 은색 계기판 위: 진한 은색 → 코랄로 칸마다 이어지는 그라데이션 */
+    const segCol = (i) => { const t = i / (SEG - 1); return t < 0.45 ? mixC("#6b7179", "#8d939c", t / 0.45) : mixC("#8d939c", "#d4505c", Math.min(1, (t - 0.45) / 0.4)); };
+    const segFill = (zone, lit, i) => (lit ? segCol(i) : zone === 2 ? "#ead3d5" : "#d9dce1");
+    const BARS = ["#8d939c", "#7d838c", "#b0707a", "#d4505c", "#c2434f"];
     const litBars = speed >= 1 ? Math.round(rpm * 5) : 0;
     const flash = speed >= 1 && rpm > 0.93 && Math.floor(Date.now() / 90) % 2 === 1;
     const shake = pressing && speed > 200 ? `translate(${((Math.random() - 0.5) * 0.1).toFixed(3)}em, ${((Math.random() - 0.5) * 0.1).toFixed(3)}em)` : "none";
@@ -990,7 +991,7 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#d4505c', un = 0, uc = '',
                             {btn("love")}
                         </div>
 
-                        {/* 다이얼 — 길게 누르면 가속 (크롬 베젤 + 어두운 계기판) */}
+                        {/* 다이얼 — 길게 누르면 가속 (크롬 베젤 + 밝은 은색 계기판) */}
                         <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minWidth: 0 }}>
                             <button
                                 type="button"
@@ -1012,11 +1013,11 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#d4505c', un = 0, uc = '',
                                     width: "12.2em",
                                     height: "12.2em",
                                     borderRadius: "50%",
-                                    background: `radial-gradient(circle at 50% 50%,#2a2d33 0%,#16181c 62%,#0b0c0e 100%) padding-box,${pressing ? "conic-gradient(from 200deg,#ec7a82,#6b3236,#e6e9ed,#ffffff,#d4505c,#9a4048,#ec7a82)" : "conic-gradient(from 200deg,#ffffff,#8d939c,#f4f5f7,#4a4f58,#e6e9ed,#9aa0a8,#ffffff)"} border-box`,
+                                    background: `radial-gradient(circle at 50% 38%,#ffffff 0%,#f1f3f5 45%,#d9dde2 80%,#c3c8cf 100%) padding-box,${pressing ? "conic-gradient(from 200deg,#ec7a82,#6b3236,#e6e9ed,#ffffff,#d4505c,#9a4048,#ec7a82)" : "conic-gradient(from 200deg,#ffffff,#8d939c,#f4f5f7,#4a4f58,#e6e9ed,#9aa0a8,#ffffff)"} border-box`,
                                     border: ".46em solid transparent",
                                     boxShadow: pressing
-                                        ? `inset 0 0 1.55em rgba(0,0,0,.9),0 0 0 .1em ${SV.red},0 0 1.4em rgba(212,80,92,.5),0 .75em 1.3em rgba(0,0,0,.35)`
-                                        : `inset 0 0 1.55em rgba(0,0,0,.9),0 0 0 .08em ${SV.edge},0 .75em 1.3em rgba(0,0,0,.35)`,
+                                        ? `inset 0 .25em .9em rgba(0,0,0,.22),inset 0 -.2em .5em rgba(255,255,255,.9),0 0 0 .1em ${SV.red},0 0 1.4em rgba(212,80,92,.5),0 .75em 1.3em rgba(0,0,0,.35)`
+                                        : `inset 0 .25em .9em rgba(0,0,0,.22),inset 0 -.2em .5em rgba(255,255,255,.9),0 0 0 .08em ${SV.edge},0 .75em 1.3em rgba(0,0,0,.35)`,
                                     position: "relative",
                                     boxSizing: "border-box",
                                     transform: shake,
@@ -1024,22 +1025,22 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#d4505c', un = 0, uc = '',
                                 }}
                             >
                                 <svg viewBox="0 0 200 200" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }}>
-                                    <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(236,122,130,.35)" strokeWidth=".9" strokeDasharray="2 3" />
+                                    <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(212,80,92,.35)" strokeWidth=".9" strokeDasharray="2 3" />
                                     {segs.map((s, i) => (
-                                        <polygon key={i} points={s.pts} fill={segFill(s.zone, i < litSeg, i)} style={{ filter: i < litSeg ? (i / (SEG - 1) > 0.62 ? "drop-shadow(0 0 2.5px rgba(236,110,118,.9))" : "drop-shadow(0 0 2px rgba(255,255,255,.6))") : "none" }} />
+                                        <polygon key={i} points={s.pts} fill={segFill(s.zone, i < litSeg, i)} style={{ filter: i < litSeg ? (i / (SEG - 1) > 0.62 ? "drop-shadow(0 0 2.5px rgba(236,110,118,.75))" : "none") : "none" }} />
                                     ))}
-                                    <text x="100" y="52" textAnchor="middle" fill="#9ca3af" fontSize="7.5" fontWeight="900" letterSpacing="2.4" fontFamily={FONT}>
+                                    <text x="100" y="52" textAnchor="middle" fill="#8d939c" fontSize="7.5" fontWeight="900" letterSpacing="2.4" fontFamily={FONT}>
                                         RPM x1000
                                     </text>
                                     {BARS.map((col, i) => {
                                         const h = [8, 11, 14, 11, 8][i];
-                                        return <rect key={i} x={87 + i * 6} y={74 - h} width="3.6" height={h} rx="1.8" fill={i < litBars ? col : "#2c3036"} opacity={flash ? 0.3 : 1} />;
+                                        return <rect key={i} x={87 + i * 6} y={74 - h} width="3.6" height={h} rx="1.8" fill={i < litBars ? col : "#d9dce1"} opacity={flash ? 0.3 : 1} />;
                                     })}
                                     <text
                                         x="100"
                                         y="150"
                                         textAnchor="middle"
-                                        fill={pressing || speed >= 1 ? "#f08a91" : "#9ca3af"}
+                                        fill={pressing || speed >= 1 ? SV.red : "#8d939c"}
                                         fontSize="8.5"
                                         fontWeight="900"
                                         letterSpacing="1.8"
@@ -1064,8 +1065,8 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#d4505c', un = 0, uc = '',
                                         letterSpacing: "-1px",
                                         lineHeight: 1.1,
                                         whiteSpace: "nowrap",
-                                        color: "#fff",
-                                        textShadow: pressing ? "0 0 .45em rgba(255,255,255,.95), 0 0 1.1em rgba(236,110,118,.65)" : "0 0 .5em rgba(220,228,238,.45)",
+                                        color: pressing ? SV.red : "#3a3f47",
+                                        textShadow: pressing ? "0 .06em 0 #fff, 0 0 .8em rgba(236,110,118,.55)" : "0 .06em 0 #fff",
                                         pointerEvents: "none",
                                         transition: "text-shadow .2s ease"
                                     }}
