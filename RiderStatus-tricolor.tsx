@@ -52,7 +52,7 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
     const num = (v) => (bare(v) ? `#${bare(v)}` : "#—");
     const toggle = (id) => setTab((prev) => (prev === id ? "" : id));
 
-    /* ═══════════ ★ 은색 · 빨강 · 검정 팔레트 (여기 값만 바꾸면 전체 톤이 바뀜) ═══════════ */
+    /* ═══════════ ★ 은색 · 빨강 팔레트 (검정은 포인트만) (여기 값만 바꾸면 전체 톤이 바뀜) ═══════════ */
     const SV = {
         hi: "#ffffff",        /* 하이라이트 */
         light: "#eef0f3",     /* 밝은 은색 */
@@ -72,9 +72,9 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
     const BRUSHED = `repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 .06em,rgba(0,0,0,.025) .06em .14em),linear-gradient(180deg,#f2f4f6,#c3c8cf)`; /* 헤어라인 금속 */
     /* ★ 대표색 3개: 검정 · 빨강 · 은색 → 그라데이션으로 이어짐 */
     const BLK = "#0b0b0d";
-    const TRI = `linear-gradient(90deg,${BLK} 0%,#5a0712 36%,${SV.red} 62%,#c9cdd3 100%)`; /* 검정→빨강→은색 띠 */
-    const TXT_GRAD = `linear-gradient(100deg,${BLK} 15%,${SV.red} 80%)`; /* 제목 글자: 검정→빨강 */
-    const BLACK_RED = `linear-gradient(90deg,${BLK} 0%,#2a0a10 50%,${SV.red} 100%)`; /* 검정→빨강 바 */
+    const TRI = `linear-gradient(90deg,#c9cdd3 0%,#eef0f3 22%,${SV.red} 70%,#5a0712 100%)`; /* 은색→빨강 띠 (끝만 살짝 어둡게) */
+    const TXT_GRAD = `linear-gradient(100deg,#2b2f36 10%,${SV.red} 65%)`; /* 제목 글자: 먹색→빨강 */
+    const BLACK_RED = `linear-gradient(90deg,#5b6170 0%,#8e0a1c 55%,${SV.red} 100%)`; /* 은회색→빨강 바 */
     const BLACK_GLASS = `linear-gradient(180deg,#3a3d44 0%,#16171a 50%,#050506 100%)`;
     const gradTxt = (g) => ({ backgroundImage: g, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", WebkitTextFillColor: "transparent" });
     const triLine = (side, w = ".1em") => ({ [side]: `${w} solid transparent`, borderImage: `${TRI} 1` });
@@ -251,14 +251,14 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
                     cursor: "pointer",
                     background: active ? RED_GLASS : CHROME,
                     border: active ? ".08em solid #e6e9ed" : `.08em solid ${SV.edge}`,
-                    borderBottomColor: active ? "#4a0610" : "#3a3d44",
+                    borderBottomColor: active ? "#8e0a1c" : "#6d737c",
                     borderRadius: ".78em",
                     padding: ".78em .22em",
                     textAlign: "center",
                     WebkitTapHighlightColor: "transparent",
                     boxShadow: active
-                        ? "inset 0 .08em 0 rgba(255,255,255,.5),inset 0 -.25em .55em rgba(0,0,0,.35),0 .22em 0 #4a0610,0 0 1.1em rgba(255,40,60,.6)"
-                        : "inset 0 .08em 0 rgba(255,255,255,.95),inset 0 -.25em .55em rgba(80,88,100,.3),0 .22em 0 #2a2c31,0 .45em .8em rgba(0,0,0,.45)",
+                        ? "inset 0 .08em 0 rgba(255,255,255,.5),inset 0 -.25em .55em rgba(0,0,0,.35),0 .22em 0 #8e0a1c,0 0 1em rgba(208,20,44,.45)"
+                        : "inset 0 .08em 0 rgba(255,255,255,.95),inset 0 -.25em .55em rgba(80,88,100,.3),0 .22em 0 #6d737c,0 .45em .8em rgba(0,0,0,.22)",
                     transform: active ? "translateY(.1em)" : "none",
                     transition: "all .18s ease",
                     position: "relative",
@@ -549,7 +549,7 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
     const RaceCard = () => {
         const TRACK = "M10 34 C4 34 4 25 9 23 L22 16 C27 13 24 6 31 6 L48 6 C57 6 59 15 52 19 L42 25 C38 27 40 33 46 33 L52 33 C57 33 57 39 52 39 L14 39 C9 39 10 34 10 34 Z";
         const INK = "#0d0d0f";
-        const RADIO = BLK; /* 팀 라디오 테두리 (검정) */
+        const RADIO = SV.dark; /* 팀 라디오 테두리 (진한 은색) */
         const lum = (() => { const h = CC.replace("#", ""); const r = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); return 0.299 * r[0] + 0.587 * r[1] + 0.114 * r[2] })();
         const ACC = lum < 0.22 ? "#fff" : CC; /* 어두운 헤더 위 강조색 (블랙 팀이면 흰색) */
         const norm = (s) => str(s).replace(/\s+/g, "").toLowerCase();
@@ -686,7 +686,7 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
                             borderBottom: "none"
                         }}
                     >
-                        <div style={{ fontSize: "1.6em", fontWeight: 900, lineHeight: 1, fontStyle: "italic" }}><span style={{ paddingRight: ".12em", ...gradTxt(i === 0 ? `linear-gradient(135deg,${BLK} 10%,${SV.red} 80%)` : "linear-gradient(180deg,#d5d9de,#5b6170)") }}>{mark}</span></div>
+                        <div style={{ fontSize: "1.6em", fontWeight: 900, lineHeight: 1, fontStyle: "italic" }}><span style={{ paddingRight: ".12em", ...gradTxt(i === 0 ? `linear-gradient(135deg,#2b2f36 5%,${SV.red} 70%)` : "linear-gradient(180deg,#d5d9de,#5b6170)") }}>{mark}</span></div>
                         <div style={{ fontSize: "calc(.94em + 1px)", fontWeight: w, lineHeight: 1.65, color: textColor, ...WRAP }}>{show(value)}</div>
                     </div>
                 ))}
@@ -718,9 +718,9 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
                     <div
                         style={{
                             maxWidth: "86%",
-                            background: `linear-gradient(120deg,${BLK} 0%,#5a0712 50%,${SV.red} 100%)`,
+                            background: RED_GLASS,
                             color: "#fff",
-                            border: `.08em solid ${BLK}`,
+                            border: `.08em solid ${SV.redDk}`,
                             borderRadius: "1em 1em .18em 1em",
                             padding: ".6em .78em",
                             fontSize: "calc(.88em + 1px)",
@@ -748,7 +748,7 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
         const cur = 102 + Math.round(clamp((mz - 0.16) / 0.84) * 16);
         const mmss = (n) => `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
         const pos = `${((cur / 238) * 100).toFixed(1)}%`;
-        const MET = "#1a1b1f"; /* MOOD 그라데이션 시작점 (검정 → cc) */
+        const MET = "#9aa0a8"; /* MOOD 그라데이션 시작점 (은색 → cc) */
         return (
             <div style={{ background: CARD_BG, color: "#17181b", borderRadius: "1em", overflow: "hidden", fontFamily: FONT, boxShadow: "0 0 0 .08em #c4c9d0,0 .8em 1.6em rgba(0,0,0,.22)", boxSizing: "border-box" }}>
                 <style>{"@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap');@import url('https://cdn.jsdelivr.net/gh/innks/NanumSquareRound@master/nanumsquareround.min.css');"}</style>
@@ -815,14 +815,14 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
                     const boxIn = ease(clamp((lyr - 0.05) / 0.16));
                     const HEARTS = [[14, 0, 7.5, 1], [38, 2.6, 9, 0.8], [61, 1.2, 8, 1.2], [83, 4.1, 10, 0.9], [27, 5.4, 8.5, 0.7], [72, 6.8, 9.5, 1.1], [92, 3.3, 7, 0.8]];
                     return (
-                        <div style={{ position: "relative", minHeight: "10em", background: `linear-gradient(160deg,#2a2c31,${BLK})`, color: "#fff" }}>
+                        <div style={{ position: "relative", minHeight: "10em", background: "linear-gradient(160deg,#dfe3e8,#8d939c)", color: "#fff" }}>
                             {/* 배경 CG + 은빛 톤 + 하트 */}
                             <div style={{ position: "relative", overflow: "hidden" }}>
                                 {IMG_OK ? (
                                     /* 화면 크기 = 사진 크기 (가로든 세로든 사진 비율 그대로, 안 잘림) */
                                     <img src={MOOD_IMG} alt="" draggable={false} style={{ display: "block", width: "100%", height: "auto", transform: `scale(${zoom.toFixed(4)})`, transformOrigin: "50% 30%" }} />
                                 ) : (
-                                    <div style={{ position: "relative", aspectRatio: "16 / 9", background: `radial-gradient(120% 95% at 72% 18%,#e6e9ed 0%,#8d939c 22%,#5a0712 58%,${BLK} 100%)` }}>
+                                    <div style={{ position: "relative", aspectRatio: "16 / 9", background: `radial-gradient(120% 95% at 72% 18%,#f4f6f8 0%,#c3c8cf 38%,#b0303f 78%,#6e0a18 100%)` }}>
                                         <div style={{ position: "absolute", right: ".1em", top: "-.12em", fontSize: "7.5em", fontWeight: 900, fontStyle: "italic", lineHeight: 1, color: "rgba(255,255,255,.4)" }}>{NO}</div>
                                     </div>
                                 )}
@@ -861,7 +861,7 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
                                             <svg key={i} viewBox="0 0 24 24" style={{ width: "1.3em", height: "1.3em", overflow: "visible", marginLeft: i ? ".1em" : 0, transform: `scale(${(0.4 + 0.6 * pop).toFixed(3)})`, opacity: pop }}>
                                                 {i === 0 && (
                                                     <defs>
-                                                        <linearGradient id="hgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e6e9ed" /><stop offset=".55" stopColor={CC} /><stop offset="1" stopColor={BLK} /></linearGradient>
+                                                        <linearGradient id="hgF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#e6e9ed" /><stop offset=".55" stopColor={CC} /><stop offset="1" stopColor={mixC(CC, "#000000", 0.45)} /></linearGradient>
                                                         <clipPath id="hgHalf"><rect x="0" y="0" width="12" height="24" /></clipPath>
                                                     </defs>
                                                 )}
@@ -878,7 +878,7 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
 
                             {/* 아래: 이름표 + 대사창 (탭: 넘기기) */}
                             <div style={{ position: "absolute", left: ".6em", right: ".6em", bottom: ".6em", opacity: boxIn, transform: `translateY(${((1 - boxIn) * 0.6).toFixed(3)}em)` }}>
-                                <div style={{ position: "absolute", top: "-1em", left: ".8em", zIndex: 1, display: "flex", alignItems: "center", gap: ".28em", background: `linear-gradient(90deg,${BLK} 0%,${CC} 100%)`, border: ".12em solid #e6e9ed", borderRadius: "99em", padding: ".2em .8em .18em .62em", boxShadow: "0 .22em .55em rgba(0,0,0,.38)" }}>
+                                <div style={{ position: "absolute", top: "-1em", left: ".8em", zIndex: 1, display: "flex", alignItems: "center", gap: ".28em", background: `linear-gradient(90deg,#6b7179 0%,${CC} 100%)`, border: ".12em solid #fff", borderRadius: "99em", padding: ".2em .8em .18em .62em", boxShadow: "0 .22em .55em rgba(0,0,0,.38)" }}>
                                     <span style={{ fontSize: ".56em", color: "#ffffff" }}>♥</span>
                                     <span style={{ fontFamily: VN_FONT, fontSize: ".82em", fontWeight: 800, letterSpacing: ".08em", color: "#fff", whiteSpace: "nowrap", textShadow: "0 .06em .12em rgba(0,0,0,.35)" }}>{NAME}</span>
                                 </div>
@@ -939,7 +939,7 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
 
             {/* 바깥 섀시: 헤어라인 은색 금속 */}
             <div style={{ width: "100%", background: `linear-gradient(145deg,#f4f5f7 0%,#b9bec6 30%,#ffffff 48%,#8d939c 72%,#d5d9de 100%)`, border: `.08em solid ${SV.edge}`, borderRadius: "1.45em", padding: ".78em", color: SV.ink, boxSizing: "border-box", boxShadow: "inset 0 .1em 0 rgba(255,255,255,.95),inset 0 -.15em .3em rgba(0,0,0,.12),0 .9em 2em rgba(0,0,0,.25)" }}>
-                <div style={{ background: `radial-gradient(130% 70% at 50% 118%,rgba(208,20,44,.6) 0%,rgba(208,20,44,0) 62%),linear-gradient(180deg,#2a2c31 0%,#121316 55%,#060607 100%)`, border: ".08em solid #050506", borderRadius: "1.25em", padding: ".78em", boxShadow: `inset 0 .15em .8em rgba(0,0,0,.6),inset 0 -.08em 0 rgba(255,255,255,.08),0 0 0 .14em rgba(255,255,255,.5),0 0 0 .2em ${SV.red}66`, boxSizing: "border-box" }}>
+                <div style={{ background: `radial-gradient(130% 70% at 50% 118%,rgba(208,20,44,.32) 0%,rgba(208,20,44,0) 62%),linear-gradient(180deg,#eef0f3 0%,#d3d7dc 55%,#b8bdc5 100%)`, border: `.08em solid ${SV.deep}`, borderRadius: "1.25em", padding: ".78em", boxShadow: `inset 0 .15em .6em rgba(0,0,0,.16),inset 0 -.08em 0 rgba(255,255,255,.7),0 0 0 .14em rgba(255,255,255,.5),0 0 0 .2em ${SV.red}66`, boxSizing: "border-box" }}>
                     {/* 헤더 */}
                     <div
                         style={{
@@ -948,19 +948,19 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
                             alignItems: "center",
                             gap: ".5em",
                             marginBottom: ".65em",
-                            background: `linear-gradient(90deg,#1c1d21 0%,${BLK} 40%,#5a0712 78%,${SV.red} 100%)`,
-                            border: ".08em solid #2f3238",
-                            borderLeft: ".32em solid #c9cdd3",
+                            background: `linear-gradient(90deg,#fbfcfd 0%,#e3e6ea 45%,#d9a3aa 75%,${SV.red} 100%)`,
+                            border: `.08em solid ${SV.edge}`,
+                            borderLeft: `.32em solid ${SV.red}`,
                             borderRadius: ".9em",
                             padding: ".55em .68em",
-                            boxShadow: "inset 0 .08em 0 rgba(255,255,255,.12),0 .3em .7em rgba(0,0,0,.4)"
+                            boxShadow: "inset 0 .08em 0 #ffffff,0 .3em .7em rgba(0,0,0,.14)"
                         }}
                     >
                         <div style={{ display: "flex", alignItems: "center", gap: ".45em", minWidth: 0 }}>
                             <span style={{ width: ".55em", height: ".55em", borderRadius: "50%", background: "radial-gradient(circle at 35% 35%,#ffb3bb,#ff3347 45%,#a50d20)", boxShadow: "0 0 .7em rgba(255,40,60,.85),0 0 0 .06em #8d939c", flexShrink: 0 }} />
                             <div style={{ minWidth: 0 }}>
-                                <div style={{ fontSize: ".62em", fontWeight: 900, color: "#ff4a5c", letterSpacing: ".16em", whiteSpace: "nowrap" }}>TRACK CONSOLE</div>
-                                <div style={{ fontSize: ".84em", fontWeight: 900, letterSpacing: ".08em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", ...gradTxt("linear-gradient(180deg,#ffffff 0%,#e6e9ed 45%,#9aa0a8 100%)") }}>RIDER STATUS UNIT</div>
+                                <div style={{ fontSize: ".62em", fontWeight: 900, color: SV.red, letterSpacing: ".16em", whiteSpace: "nowrap" }}>TRACK CONSOLE</div>
+                                <div style={{ fontSize: ".84em", fontWeight: 900, letterSpacing: ".08em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", ...gradTxt("linear-gradient(180deg,#2b2f36 0%,#5b6170 100%)") }}>RIDER STATUS UNIT</div>
                             </div>
                         </div>
                         <div style={{ display: "flex", alignItems: "center", gap: ".3em", flexShrink: 0 }}>
@@ -979,7 +979,7 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
                             >
                                 MO1
                             </span>
-                            <span style={{ fontSize: ".56em", fontWeight: 900, color: "#fff", background: BLACK_GLASS, border: ".08em solid #c9cdd3", borderRadius: ".42em", padding: ".3em .5em", letterSpacing: ".08em", boxShadow: "inset 0 .08em 0 rgba(255,255,255,.25)" }}><span style={{ color: "#ff2e44" }}>●</span> LIVE</span>
+                            <span style={{ fontSize: ".56em", fontWeight: 900, color: SV.ink, background: CHROME, border: ".08em solid #e6e9ed", borderRadius: ".42em", padding: ".3em .5em", letterSpacing: ".08em", boxShadow: "inset 0 .08em 0 #fff" }}><span style={{ color: SV.red }}>●</span> LIVE</span>
                         </div>
                     </div>
 
@@ -1012,11 +1012,11 @@ function RiderStatus({ c = '', cn = '', u = '', cc = '#c8102e', un = 0, uc = '',
                                     width: "12.2em",
                                     height: "12.2em",
                                     borderRadius: "50%",
-                                    background: `radial-gradient(circle at 50% 50%,#2a2d33 0%,#16181c 62%,#0b0c0e 100%) padding-box,${pressing ? "conic-gradient(from 200deg,#ff4a5c,#5a0712,#e6e9ed,#ffffff,#d0142c,#1a0306,#ff4a5c)" : "conic-gradient(from 200deg,#ffffff,#8d939c,#f4f5f7,#4a4f58,#e6e9ed,#9aa0a8,#ffffff)"} border-box`,
+                                    background: `radial-gradient(circle at 50% 50%,#2a2d33 0%,#16181c 62%,#0b0c0e 100%) padding-box,${pressing ? "conic-gradient(from 200deg,#ff4a5c,#5a0712,#e6e9ed,#ffffff,#d0142c,#8e0a1c,#ff4a5c)" : "conic-gradient(from 200deg,#ffffff,#8d939c,#f4f5f7,#4a4f58,#e6e9ed,#9aa0a8,#ffffff)"} border-box`,
                                     border: ".46em solid transparent",
                                     boxShadow: pressing
                                         ? `inset 0 0 1.55em rgba(0,0,0,.9),0 0 0 .1em ${SV.red},0 0 1.4em rgba(208,20,44,.5),0 .75em 1.3em rgba(0,0,0,.35)`
-                                        : "inset 0 0 1.55em rgba(0,0,0,.9),0 0 0 .08em #050506,0 .75em 1.3em rgba(0,0,0,.5)",
+                                        : `inset 0 0 1.55em rgba(0,0,0,.9),0 0 0 .08em ${SV.edge},0 .75em 1.3em rgba(0,0,0,.35)`,
                                     position: "relative",
                                     boxSizing: "border-box",
                                     transform: shake,
